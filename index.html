@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tiny Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(circle at 18% 15%,#655087 0,transparent 34%),radial-gradient(circle at 85% 82%,#8b4b70 0,transparent 35%),linear-gradient(145deg,#17142c,#302044 60%,#21172e);overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 47px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:.7}}
+.card{width:min(100%,440px);text-align:center;padding:30px 24px;border:1px solid #ffffff30;border-radius:28px;background:#ffffff12;box-shadow:0 22px 70px #0005;backdrop-filter:blur(12px);position:relative}
+.tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f5cce7}
+h1{font-size:clamp(28px,8vw,38px);margin:12px 0 8px}
+p{line-height:1.65;color:#f4eaf5}
+.emoji{font-size:64px;margin:14px 0;display:block;filter:drop-shadow(0 8px 15px #0004)}
+button{border:0;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:700;color:#512d52;background:linear-gradient(135deg,#ffe0f1,#f6b9dc);box-shadow:0 8px 22px #0003;cursor:pointer;margin:7px 4px}
+button:active{transform:scale(.97)}
+.secondary{color:#f9eaf5;background:#ffffff18;border:1px solid #ffffff40}
+.hidden{display:none}
+.message{font-size:19px;color:#fff1fa;font-weight:600;margin:20px 0}
+.small{font-size:13px;color:#e4cfe2}
+.float{position:fixed;bottom:-30px;font-size:20px;animation:rise 5s linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.pop{animation:pop .7s ease both}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <section id="start">
+    <div class="tag">A tiny surprise</div>
+    <span class="emoji">💌</span>
+    <h1>Hey, Angry Bird! 🐦</h1>
+    <p>Oka chinna surprise undhi…<br>First, promise me one thing.</p>
+    <p class="small">At least konchem smile avvali. Deal? 😄</p>
+    <button onclick="openStep('second')">Okay, show me ✨</button>
+  </section>
+  <section id="second" class="hidden">
+    <div class="tag">Surprise unlocked</div>
+    <span class="emoji pop">😏</span>
+    <h1>Still angry aa?</h1>
+    <p>Parledhu… nee kopam ki kuda style undhi.<br>But nee smile maatram inka baaguntundhi. 😊</p>
+    <button onclick="openStep('final')">One last thing… 👀</button>
+  </section>
+  <section id="final" class="hidden">
+    <div class="tag">Okay, serious question</div>
+    <span class="emoji pop">🌷</span>
+    <h1>So…</h1>
+    <p class="message">Natho konchem bayataki vasthava? 😊</p>
+    <p class="small">Neeku okay anipisthe cheppu. No pressure.</p>
+    <button onclick="answerYes()">Sare, vastha! 🙈</button>
+    <button class="secondary" onclick="answerLater()">Inko sari chuddam 🙂</button>
+    <p id="reply" class="message hidden"></p>
+  </section>
+</main>
+<script>
+function openStep(id){
+  ['start','second','final'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  floatBits();
+}
+function answerYes(){
+  const r=document.getElementById('reply');
+  r.textContent='Yay! 😄 Aithe plan set ayinatte!';
+  r.classList.remove('hidden');
+  floatBits();
+}
+function answerLater(){
+  const r=document.getElementById('reply');
+  r.textContent='Parledhu, no worries. Neeku eppudu comfortable ga unte appudu cheppu. 🙂';
+  r.classList.remove('hidden');
+}
+function floatBits(){
+  for(let i=0;i<11;i++){
+    const el=document.createElement('div');
+    el.className='float';
+    el.textContent=['✨','🌸','💫','😊'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6500);
+  }
+}
+</script>
+</body>
+</html>
